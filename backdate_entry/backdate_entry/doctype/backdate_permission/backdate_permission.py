@@ -15,7 +15,7 @@ def check_back_date_permission(doc, method=None):
     today_date = getdate(today())
 
     try:
-        perm = frappe.get_doc("Backdate Permission")
+        perm = frappe.get_cached_doc("Backdate Permission")
     except frappe.DoesNotExistError:
         return  # No setup → allow
 
