@@ -5,9 +5,16 @@
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "disable_check",
   "permission_details"
  ],
  "fields": [
+  {
+   "fieldname": "disable_check",
+   "fieldtype": "Check",
+   "label": "Disable Backdate Check",
+   "description": "When checked, backdate permission validation is skipped entirely for all documents (no rows are checked). Use temporarily during large batch jobs (e.g. Process Deferred Accounting) to avoid per-document overhead, then uncheck afterward."
+  },
   {
    "fieldname": "permission_details",
    "fieldtype": "Table",

@@ -9,6 +9,9 @@ class BackdatePermission(Document):
 	pass
 
 def check_back_date_permission(doc, method=None):
+    if frappe.db.get_single_value("Backdate Permission", "disable_check"):
+        return
+
     today_date = getdate(today())
 
     try:
